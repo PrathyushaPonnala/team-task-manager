@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Task Manager</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="toast" class="toast" hidden></div>
+
+  <section id="authView" class="auth-view">
+    <div class="auth-panel">
+      <div class="brand-block">
+        <p class="eyebrow">Full-stack assignment</p>
+        <h1>Team Task Manager</h1>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Authentication">
+        <button id="loginTab" class="tab active" type="button">Login</button>
+        <button id="registerTab" class="tab" type="button">Register</button>
+      </div>
+
+      <form id="loginForm" class="form-stack">
+        <label>
+          <span>Email</span>
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label>
+          <span>Password</span>
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="primary-btn" type="submit">Login</button>
+      </form>
+
+      <form id="registerForm" class="form-stack" hidden>
+        <label>
+          <span>Name</span>
+          <input name="name" type="text" autocomplete="name" required>
+        </label>
+        <label>
+          <span>Email</span>
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label>
+          <span>Password</span>
+          <input name="password" type="password" autocomplete="new-password" minlength="6" required>
+        </label>
+        <button class="primary-btn" type="submit">Create account</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="appView" class="app-shell" hidden>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Workspace</p>
+        <h1>Team Task Manager</h1>
+      </div>
+      <div class="user-actions">
+        <span id="currentUser" class="current-user"></span>
+        <button id="logoutBtn" class="ghost-btn" type="button">Logout</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="section-title">
+          <h2>Projects</h2>
+        </div>
+
+        <form id="projectForm" class="compact-form">
+          <input name="name" type="text" placeholder="Project name" maxlength="80" required>
+          <input name="description" type="text" placeholder="Description" maxlength="500">
+          <button class="primary-btn" type="submit">Create</button>
+        </form>
+
+        <div id="projectList" class="project-list"></div>
+      </aside>
+
+      <main class="main-content">
+        <section class="dashboard-grid" aria-label="Dashboard">
+          <div class="metric">
+            <span>Projects</span>
+            <strong id="metricProjects">0</strong>
+          </div>
+          <div class="metric">
+            <span>Total tasks</span>
+            <strong id="metricTasks">0</strong>
+          </div>
+          <div class="metric">
+            <span>In progress</span>
+            <strong id="metricProgress">0</strong>
+          </div>
+          <div class="metric">
+            <span>Overdue</span>
+            <strong id="metricOverdue">0</strong>
+          </div>
+        </section>
+
+        <section id="emptyState" class="empty-state">
+          <h2>No project selected</h2>
+          <p>Create a project or select one from the list.</p>
+        </section>
+
+        <section id="workspace" class="workspace" hidden>
+          <div class="workspace-header">
+            <div>
+              <p id="projectRole" class="role-pill">member</p>
+              <h2 id="projectName"></h2>
+              <p id="projectDescription" class="muted"></p>
+            </div>
+          </div>
+
+          <div class="workspace-grid">
+            <section id="projectSettingsPanel" class="section-block admin-only">
+              <div class="section-title">
+                <h3>Project</h3>
+              </div>
+              <form id="projectSettingsForm" class="form-grid">
+                <label>
+                  <span>Name</span>
+                  <input name="name" type="text" maxlength="80" required>
+                </label>
+                <label>
+                  <span>Description</span>
+                  <input name="description" type="text" maxlength="500">
+                </label>
+                <button class="secondary-btn" type="submit">Save</button>
+              </form>
+            </section>
+
+            <section id="memberPanel" class="section-block">
+              <div class="section-title">
+                <h3>Members</h3>
+              </div>
+              <form id="memberForm" class="inline-form admin-only">
+                <input name="email" type="email" placeholder="Member email" required>
+                <select name="role">
+                  <option value="member">Member</option>
+                  <option value="admin">Admin</option>
+                </select>
+                <button class="secondary-btn" type="submit">Add</button>
+              </form>
+              <div id="memberList" class="member-list"></div>
+            </section>
+          </div>
+
+          <section id="taskComposer" class="section-block admin-only">
+            <div class="section-title">
+              <h3>New task</h3>
+            </div>
+            <form id="taskForm" class="task-form">
+              <input name="title" type="text" placeholder="Title" maxlength="120" required>
+              <input name="description" type="text" placeholder="Description" maxlength="1000">
+              <input name="dueDate" type="date">
+              <select name="priority">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+              <select name="assignedTo" required></select>
+              <button class="primary-btn" type="submit">Add task</button>
+            </form>
+          </section>
+
+          <section class="section-block">
+            <div class="section-title">
+              <h3>Tasks</h3>
+              <div id="statusSummary" class="status-summary"></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Task</th>
+                    <th>Assignee</th>
+                    <th>Due</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="taskTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>
